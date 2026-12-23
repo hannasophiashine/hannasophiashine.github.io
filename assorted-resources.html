@@ -6,6 +6,7 @@
     <meta name="description" content="Assorted resources from Hanna-Sophia Shine">
     <meta name="author" content="Hanna-Sophia Shine">
     <title>Assorted Resources | Hanna-Sophia Shine</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💫%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
 
     <style>
@@ -79,8 +80,9 @@
         }
 
         footer {
-            background-color: #FFB000;
-            color: #648FFF;
+            background-color: #648FFF;
+            color: #FFB000;
+            font-weight: bold;
             text-align: center;
             padding: 10px;
             position: relative;
@@ -88,38 +90,94 @@
             margin-top: 20px;
         }
 
-        .additional-links {
-            text-align: left;
-            margin-right: 20px;
-        }
-
-        .additional-links h2 {
-            font-size: 2rem;
-            font-family: 'Courier New', Courier, monospace;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
+        footer a,
+        footer a:visited {
             color: #FFB000;
-            text-shadow: 2px 2px #FFB000;
-            background: linear-gradient(45deg, #DC267F, #648FFF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-top: 0px;
-            padding-bottom: 5px;
         }
 
-        .additional-links a {
-            font-size: 1.25rem;
-            color: #648FFF;
+        /* Menu under the name: one palette color per button */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 18px 1px 0;
+        }
+
+        .top-nav a,
+        .top-nav a:visited {
+            --shadow: #FFB000;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.15rem;
             font-weight: bold;
-            text-decoration: none;
-            padding: 0px;
-            margin-right: 10px;
-            transition: all 0.3s ease;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .additional-links a:hover {
-            color: #DC267F;
-            text-decoration: underline;
+        .top-nav a:nth-child(1) { background-color: #FFB000; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(2) { background-color: #DC267F; }
+        .top-nav a:nth-child(3) { background-color: #785EF0; }
+        .top-nav a:nth-child(4) { background-color: #FE6100; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #785EF0; }
+        .top-nav a:nth-child(5) { background-color: #648FFF; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(6) { background-color: #DC267F; }
+
+        /* Hover: lift and tilt, alternating sides. Click: press down. */
+        .top-nav a:hover {
+            transform: translate(-2px, -2px) rotate(-3deg);
+            box-shadow: 6px 6px 0 var(--shadow);
+        }
+
+        .top-nav a:nth-child(even):hover {
+            transform: translate(-2px, -2px) rotate(3deg);
+        }
+
+        .top-nav a:active,
+        .top-nav a:nth-child(even):active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .top-nav a:focus-visible {
+            outline: 3px solid #648FFF;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .top-nav a {
+                transition: none;
+            }
+        }
+
+        /* Phones and narrow windows */
+        @media (max-width: 700px) {
+            header {
+                padding: 10px 0 25px;
+            }
+
+            .top-nav {
+                gap: 8px;
+            }
+
+            .top-nav a,
+            .top-nav a:visited {
+                font-size: 0.9rem;
+                padding: 8px 9px;
+                box-shadow: 3px 3px 0 var(--shadow);
+            }
+        }
+
+        /* Emoji mouse pointer (falls back to the normal one) */
+        html,
+        body {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, auto;
+        }
+
+        a,
+        button,
+        .qa-question {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, pointer;
         }
     </style>
 </head>
@@ -127,6 +185,14 @@
 <body>
     <header>
         <h1>Assorted Resources</h1>
+        <nav class="top-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="H.Shine_CV.pdf" target="_blank">CV</a>
+            <a href="posters.html">Papers &amp; Posters</a>
+            <a href="talks.html">Talks</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Non-Academic-ish</a>
+        </nav>
     </header>
 
     <p>
@@ -177,7 +243,7 @@
         <li><a href="https://www.logicmatters.net/ifl/ifl2nd/ifl2-exercises-and-answers-2/" target="_blank"><em>An Introduction to Formal Logic</em> (2nd ed.)</a> — by Peter Smith (exercises and solutions only)</li>
         <li><a href="https://openlogicproject.org/" target="_blank">The Open Logic Project</a> — a free, open-source collection of logic textbooks, has things about metalogic and modal logic</li>
         <li><em>Invitation to Formal Semantics</em> — by Elizabeth Coppock &amp; Lucas Champollion, available on <a href="https://eecoppock.info/" target="_blank">Elizabeth Coppock's website</a>. The vibe here is using logic as a tool for natural language meaning, if you're coming from a ling background this is a good one!!</li>
-        <li><a href="https://www.logicmatters.net/tyl/" target="_blank"><em>Beginning Mathematical Logic</em> study guide</a> — by Peter Smith, you conqured intro logic, now what...!</li>
+        <li><a href="https://www.logicmatters.net/tyl/" target="_blank"><em>Beginning Mathematical Logic</em> study guide</a> — by Peter Smith, you conquered intro logic, now what...!</li>
     </ul>
 
     <p><strong>Interactive practice stuff</strong></p>
@@ -195,8 +261,8 @@
         <li><a href="https://en.wikipedia.org/wiki/Atonement_(2007_film)" target="_blank"><em>Atonement</em> (2007)</a> — my rec is to read the book in one sitting and then immediately watch the movie. you will be destroyed! </li>
         <li><a href="https://en.wikipedia.org/wiki/Leviathan_(2014_film)" target="_blank"><em>Leviathan</em> (2014)</a> — bleak bleak BLEAK.</li>
         <li><a href="https://en.wikipedia.org/wiki/The_Lives_of_Others" target="_blank"><em>The Lives of Others</em> (2006)</a> — a Stasi officer in East Berlin is assigned to spy on a playwright and his girlfriend, and i won't say anything more but this is a MUST WATCH.</li>
-        <li><a href="https://en.wikipedia.org/wiki/You_Won%27t_Be_Alone" target="_blank"><em>You Won't Be Alone</em> (2022)</a> — MACEDONIA MENTIONED! & questions of what it means to actually be human.</li>
-        <li><a href="https://en.wikipedia.org/wiki/The_Imitation_Game" target="_blank"><em>The Imitation Game</em> (2014)</a> — WW2 & Dr. Strange, what else can you ask for! Have rewatched this 3-4 times...and will rewatch it even more times...</li>
+        <li><a href="https://en.wikipedia.org/wiki/You_Won%27t_Be_Alone" target="_blank"><em>You Won't Be Alone</em> (2022)</a> — MACEDONIA MENTIONED!</li>
+        <li><a href="https://en.wikipedia.org/wiki/The_Imitation_Game" target="_blank"><em>The Imitation Game</em> (2014)</a> — Have rewatched this 3-4 times...and will rewatch it even more times...</li>
     </ul>
 <!--
     <h2 class="section-heading">Research Methods &amp; Tools</h2>
@@ -216,17 +282,6 @@
     </ul>
 -->
     <hr class="dashed">
-
-    <div class="additional-links">
-        <h2>More From Me:</h2>
-        <p>
-            <a href="https://hannasophiashine.github.io" target="_blank">Home Page</a>
-            <a href="https://hannasophiashine.github.io/H.Shine_CV.pdf" target="_blank">View My CV</a>
-            <a href="posters.html" target="_blank">Poster Presentations</a>
-            <a href="assorted-resources.html" target="_blank">Assorted Resources</a>
-            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Other (non-academic-ish) Stuff</a>
-        </p>
-    </div>
 
     <footer>
         2026 Hanna-Sophia Shine | Powered by GitHub

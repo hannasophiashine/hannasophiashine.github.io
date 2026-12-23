@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Poster presentations by Hanna-Sophia Shine, PhD student in Cognitive and Psychological Sciences at Brown University.">
+    <meta name="description" content="Papers and posters by Hanna-Sophia Shine, PhD student in Cognitive and Psychological Sciences at Brown University.">
     <meta name="author" content="Hanna-Sophia Shine">
-    <title>Hanna-Sophia Shine | Poster Presentations</title>
+    <title>Hanna-Sophia Shine | Papers &amp; Posters</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💫%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
     <style>
         body {
@@ -100,8 +101,9 @@
         }
 
         footer {
-            background-color: #FFB000;
-            color: #648FFF;
+            background-color: #648FFF;
+            color: #FFB000;
+            font-weight: bold;
             text-align: center;
             padding: 10px;
             position: relative;
@@ -109,38 +111,94 @@
             margin-top: 20px;
         }
 
-        .additional-links {
-            text-align: left;
-            margin-right: 20px;
-        }
-
-        .additional-links h2 {
-            font-size: 2rem;
-            font-family: 'Courier New', Courier, monospace;
-            letter-spacing: 3px;
-            margin-bottom: 10px;
+        footer a,
+        footer a:visited {
             color: #FFB000;
-            text-shadow: 2px 2px #FFB000;
-            background: linear-gradient(45deg, #DC267F, #648FFF);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-top: 0px;
-            padding-bottom: 5px;
         }
 
-        .additional-links a {
-            font-size: 1.25rem;
-            color: #648FFF;
+        /* Menu under the name: one palette color per button */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 18px 1px 0;
+        }
+
+        .top-nav a,
+        .top-nav a:visited {
+            --shadow: #FFB000;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.15rem;
             font-weight: bold;
-            text-decoration: none;
-            padding: 0px;
-            margin-right: 10px;
-            transition: all 0.3s ease;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .additional-links a:hover {
-            color: #DC267F;
-            text-decoration: underline;
+        .top-nav a:nth-child(1) { background-color: #785EF0; }
+        .top-nav a:nth-child(2) { background-color: #DC267F; }
+        .top-nav a:nth-child(3) { background-color: #FE6100; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #785EF0; }
+        .top-nav a:nth-child(4) { background-color: #FFB000; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(5) { background-color: #648FFF; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(6) { background-color: #DC267F; }
+
+        /* Hover: lift and tilt, alternating sides. Click: press down. */
+        .top-nav a:hover {
+            transform: translate(-2px, -2px) rotate(-3deg);
+            box-shadow: 6px 6px 0 var(--shadow);
+        }
+
+        .top-nav a:nth-child(even):hover {
+            transform: translate(-2px, -2px) rotate(3deg);
+        }
+
+        .top-nav a:active,
+        .top-nav a:nth-child(even):active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .top-nav a:focus-visible {
+            outline: 3px solid #648FFF;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .top-nav a {
+                transition: none;
+            }
+        }
+
+        /* Phones and narrow windows */
+        @media (max-width: 700px) {
+            header {
+                padding: 10px 0 25px;
+            }
+
+            .top-nav {
+                gap: 8px;
+            }
+
+            .top-nav a,
+            .top-nav a:visited {
+                font-size: 0.9rem;
+                padding: 8px 9px;
+                box-shadow: 3px 3px 0 var(--shadow);
+            }
+        }
+
+        /* Emoji mouse pointer (falls back to the normal one) */
+        html,
+        body {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, auto;
+        }
+
+        a,
+        button,
+        .qa-question {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, pointer;
         }
     </style>
 </head>
@@ -148,9 +206,60 @@
 <body>
     <header>
         <h1>Hanna-Sophia Shine</h1>
+        <nav class="top-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="H.Shine_CV.pdf" target="_blank">CV</a>
+            <a href="talks.html">Talks</a>
+            <a href="assorted-resources.html">Resources</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Non-Academic-ish</a>
+        </nav>
     </header>
 
     <div class="bio">
+        <hr class="dashed">
+
+        <h2 style="color: #FE6100;">Papers</h2>
+        <p class="note">*Denotes co-first authors.</p>
+
+        <ul class="poster-list">
+
+            <li>
+                <div class="thumb"><img src="data:image/jpeg;base64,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" alt="First page of the AMP proceedings paper"></div>
+                <a class="citation" href="https://doi.org/10.7275/amphonology.3699" target="_blank">
+                    <p>Cui, J., <strong>Shine, H.,</strong> Do, Y., &amp; Snedeker, J. (2026).
+                    <em>Investigating the Tone-Segment Asymmetry in Phonological Counting: A Learnability Experiment.</em>
+                    Proceedings of the Annual Meetings on Phonology, 2(1).</p>
+                </a>
+            </li>
+
+            <li>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8cGF0aCBkPSJNNDQgNDBoODRsMjggMjh2MTIySDQ0eiIgZmlsbD0iI2Y0ZjRmOSIvPiA8cGF0aCBkPSJNMTI4IDQwbDI4IDI4aC0yOHoiIGZpbGw9IiNGRkIwMDAiLz4gPGcgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02MCA2NGg1MCIgc3Ryb2tlPSIjREMyNjdGIi8+PHBhdGggZD0iTTYwIDg4aDc4IiBzdHJva2U9IiM3ODVFRjAiLz48cGF0aCBkPSJNNjAgMTA4aDc4IiBzdHJva2U9IiM2NDhGRkYiLz48cGF0aCBkPSJNNjAgMTI4aDQ0IiBzdHJva2U9IiM2NDhGRkYiLz48L2c+IDxwYXRoIGQ9Ik02MCAxNTBoMjBNNjAgMTcwaDU2IiBzdHJva2U9IiNiOWI0ZDYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDxnPjxwYXRoIGQ9Ik0xMzYgMTU4bDI2IDI2IiBzdHJva2U9IiNGRkIwMDAiIHN0cm9rZS13aWR0aD0iMTMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjExNiIgY3k9IjEzOCIgcj0iMjgiIGZpbGw9IiNjZmRjZmYiIGZpbGwtb3BhY2l0eT0iLjg1IiBzdHJva2U9IiNGRkIwMDAiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGQ9Ik0xMDEgMTMyYTE3IDE3IDAgMCAxIDExLTExIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9nPiA8dGV4dCB4PSIxMDAiIHk9IjIyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI2IiBmaWxsPSIjZmZmIj51bmRlcjx0c3BhbiB4PSIxMDAiIGR5PSIyNiI+cmV2aWV3PC90c3Bhbj48L3RleHQ+IDwvc3ZnPiA=" alt="Illustration of a paper under a magnifying glass"></div>
+                <span class="citation">
+                    <p>Cui, J., <strong>Shine, H. G.,</strong> Do, Y., &amp; Snedeker, J. (under review).
+                    <em>Investigating the Tone-Segment Asymmetry in Phonological Counting: An Artificial Language Learning Study.</em>
+                    Phonology.</p>
+                </span>
+            </li>
+
+            <li>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8cGF0aCBkPSJNNDQgNDBoODRsMjggMjh2MTIySDQ0eiIgZmlsbD0iI2Y0ZjRmOSIvPiA8cGF0aCBkPSJNMTI4IDQwbDI4IDI4aC0yOHoiIGZpbGw9IiNGRkIwMDAiLz4gPGcgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02MCA2NGg1MCIgc3Ryb2tlPSIjREMyNjdGIi8+PHBhdGggZD0iTTYwIDg4aDc4IiBzdHJva2U9IiM3ODVFRjAiLz48cGF0aCBkPSJNNjAgMTA4aDc4IiBzdHJva2U9IiM2NDhGRkYiLz48cGF0aCBkPSJNNjAgMTI4aDQ0IiBzdHJva2U9IiM2NDhGRkYiLz48L2c+IDxwYXRoIGQ9Ik02MCAxNTBoMk03NiAxNTBoMk05MiAxNTBoMk0xMDggMTUwaDJNNjAgMTcwaDJNNzYgMTcwaDJNOTIgMTcwaDIiIHN0cm9rZT0iI2I5YjRkNiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4gPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA4IDEzMikgcm90YXRlKC00NSkiPjxwYXRoIGQ9Ik0wIDBsMTYtOWg2MnYxOEgxNnoiIGZpbGw9IiNGRkIwMDAiLz48cGF0aCBkPSJNMCAwbDE2LTl2MTh6IiBmaWxsPSIjZjdkY2IwIi8+PHBhdGggZD0iTTAgMGw2LTMuNDAwdjYuODAweiIgZmlsbD0iIzMzMyIvPjxwYXRoIGQ9Ik02Ni05aDEyYTUgNSAwIDAgMSA1IDV2OGE1IDUgMCAwIDEtNSA1SDY2eiIgZmlsbD0iI0RDMjY3RiIvPjwvZz4gPHBhdGggZD0iTTM0IDE5NmwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDYiIHk9IjIzNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI4IiBmaWxsPSIjZmZmIj5pbiBwcmVwPC90ZXh0PiA8L3N2Zz4g" alt="Illustration of a paper being written"></div>
+                <span class="citation">
+                    <p>Canudas-Grabolosa, I., <strong>Shine, H. G.,</strong> Coppola, M., Snedeker, J., &amp; Kocab, A. (in prep).
+                    <em>Agent-Patient Concepts Without a Language Model.</em></p>
+                </span>
+            </li>
+
+            <li>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8cGF0aCBkPSJNNDQgNDBoODRsMjggMjh2MTIySDQ0eiIgZmlsbD0iI2Y0ZjRmOSIvPiA8cGF0aCBkPSJNMTI4IDQwbDI4IDI4aC0yOHoiIGZpbGw9IiNGRkIwMDAiLz4gPGcgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik02MCA2NGg1MCIgc3Ryb2tlPSIjREMyNjdGIi8+PHBhdGggZD0iTTYwIDg4aDc4IiBzdHJva2U9IiM3ODVFRjAiLz48cGF0aCBkPSJNNjAgMTA4aDc4IiBzdHJva2U9IiM2NDhGRkYiLz48cGF0aCBkPSJNNjAgMTI4aDQ0IiBzdHJva2U9IiM2NDhGRkYiLz48L2c+IDxwYXRoIGQ9Ik02MCAxNTBoMk03NiAxNTBoMk05MiAxNTBoMk0xMDggMTUwaDJNNjAgMTcwaDJNNzYgMTcwaDJNOTIgMTcwaDIiIHN0cm9rZT0iI2I5YjRkNiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4gPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA4IDEzMikgcm90YXRlKC00NSkiPjxwYXRoIGQ9Ik0wIDBsMTYtOWg2MnYxOEgxNnoiIGZpbGw9IiNGRkIwMDAiLz48cGF0aCBkPSJNMCAwbDE2LTl2MTh6IiBmaWxsPSIjZjdkY2IwIi8+PHBhdGggZD0iTTAgMGw2LTMuNDAwdjYuODAweiIgZmlsbD0iIzMzMyIvPjxwYXRoIGQ9Ik02Ni05aDEyYTUgNSAwIDAgMSA1IDV2OGE1IDUgMCAwIDEtNSA1SDY2eiIgZmlsbD0iI0RDMjY3RiIvPjwvZz4gPHBhdGggZD0iTTM0IDE5NmwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDYiIHk9IjIzNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI4IiBmaWxsPSIjZmZmIj5pbiBwcmVwPC90ZXh0PiA8L3N2Zz4g" alt="Illustration of a paper being written"></div>
+                <span class="citation">
+                    <p><strong>*Shine, H. G.,</strong> *Canudas-Grabolosa, I., &amp; Snedeker, J. (in prep).
+                    <em>Rapid Explicit Category Learning Using Agent and Patient Roles.</em></p>
+                </span>
+            </li>
+
+        </ul>
+
         <hr class="dashed">
 
         <h2 style="color: #FE6100;">Posters</h2>
@@ -177,7 +286,7 @@
             </li>
 
             <li>
-                <div class="thumb"><img src="https://raw.githubusercontent.com/hannasophiashine/hannasophiashine.github.io/main/Images/missing.jpg" alt=""></div>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI1MCIgcj0iMTciIGZpbGw9IiNGRTYxMDAiLz48ZWxsaXBzZSBjeD0iMTU4IiBjeT0iNTAiIHJ4PSIzMCIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQjAwMCIgc3Ryb2tlLXdpZHRoPSI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTU4IDUwKSIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgOTYgMTIyKSI+PHJlY3QgeD0iMzQiIHk9IjgyIiB3aWR0aD0iMTI0IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iI2Y0ZjRmOSIvPjxyZWN0IHg9IjM0IiB5PSI4MiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNEQzI2N0YiLz4gPHBhdGggZD0iTTQ0IDExMmgyOE00NCAxMjRoMjhNNDQgMTM2aDIwIiBzdHJva2U9IiM3ODVFRjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEyMCAxMTJoMjhNMTIwIDEyNGgyOE0xMjAgMTM2aDIwIiBzdHJva2U9IiM2NDhGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDx0ZXh0IHg9Ijk2IiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInQ291cmllciBOZXcnLENvdXJpZXIsbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI1NCIgZmlsbD0iI0ZGQjAwMCI+PzwvdGV4dD48L2c+IDxwYXRoIGQ9Ik0zMCA1OGwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDAiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmIj5sb3N0IGluPHRzcGFuIHg9IjEwMCIgZHk9IjI2Ij5zcGFjZTwvdHNwYW4+PC90ZXh0PiA8L3N2Zz4=" alt=""></div>
                 <span class="citation">
                     <p>Levari, T., Waite, B., <strong>Shine, H. G.,</strong> Yacovone, A., &amp; Snedeker, J. (2025, November).
                     <em>Lexical Prediction in Children with and without Autism during Naturalistic Listening.</em>
@@ -195,7 +304,7 @@
             </li>
 
             <li>
-                <div class="thumb"><img src="https://raw.githubusercontent.com/hannasophiashine/hannasophiashine.github.io/main/Images/missing.jpg" alt=""></div>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI1MCIgcj0iMTciIGZpbGw9IiNGRTYxMDAiLz48ZWxsaXBzZSBjeD0iMTU4IiBjeT0iNTAiIHJ4PSIzMCIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQjAwMCIgc3Ryb2tlLXdpZHRoPSI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTU4IDUwKSIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgOTYgMTIyKSI+PHJlY3QgeD0iMzQiIHk9IjgyIiB3aWR0aD0iMTI0IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iI2Y0ZjRmOSIvPjxyZWN0IHg9IjM0IiB5PSI4MiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNEQzI2N0YiLz4gPHBhdGggZD0iTTQ0IDExMmgyOE00NCAxMjRoMjhNNDQgMTM2aDIwIiBzdHJva2U9IiM3ODVFRjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEyMCAxMTJoMjhNMTIwIDEyNGgyOE0xMjAgMTM2aDIwIiBzdHJva2U9IiM2NDhGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDx0ZXh0IHg9Ijk2IiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInQ291cmllciBOZXcnLENvdXJpZXIsbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI1NCIgZmlsbD0iI0ZGQjAwMCI+PzwvdGV4dD48L2c+IDxwYXRoIGQ9Ik0zMCA1OGwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDAiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmIj5sb3N0IGluPHRzcGFuIHg9IjEwMCIgZHk9IjI2Ij5zcGFjZTwvdHNwYW4+PC90ZXh0PiA8L3N2Zz4=" alt=""></div>
                 <span class="citation">
                     <p>Cui, J., <strong>Shine, H. G.,</strong> Do, Y., &amp; Snedeker, J. (2025, November).
                     <em>Investigating the Tone-Segment Asymmetry in Phonological Counting: A Learnability Experiment.</em>
@@ -204,7 +313,7 @@
             </li>
 
             <li>
-                <div class="thumb"><img src="https://raw.githubusercontent.com/hannasophiashine/hannasophiashine.github.io/main/Images/missing.jpg" alt=""></div>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI1MCIgcj0iMTciIGZpbGw9IiNGRTYxMDAiLz48ZWxsaXBzZSBjeD0iMTU4IiBjeT0iNTAiIHJ4PSIzMCIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQjAwMCIgc3Ryb2tlLXdpZHRoPSI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTU4IDUwKSIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgOTYgMTIyKSI+PHJlY3QgeD0iMzQiIHk9IjgyIiB3aWR0aD0iMTI0IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iI2Y0ZjRmOSIvPjxyZWN0IHg9IjM0IiB5PSI4MiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNEQzI2N0YiLz4gPHBhdGggZD0iTTQ0IDExMmgyOE00NCAxMjRoMjhNNDQgMTM2aDIwIiBzdHJva2U9IiM3ODVFRjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEyMCAxMTJoMjhNMTIwIDEyNGgyOE0xMjAgMTM2aDIwIiBzdHJva2U9IiM2NDhGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDx0ZXh0IHg9Ijk2IiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInQ291cmllciBOZXcnLENvdXJpZXIsbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI1NCIgZmlsbD0iI0ZGQjAwMCI+PzwvdGV4dD48L2c+IDxwYXRoIGQ9Ik0zMCA1OGwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDAiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmIj5sb3N0IGluPHRzcGFuIHg9IjEwMCIgZHk9IjI2Ij5zcGFjZTwvdHNwYW4+PC90ZXh0PiA8L3N2Zz4=" alt=""></div>
                 <span class="citation">
                     <p><strong>Shine, H. G.,</strong> &amp; Slevc, L. R. (2025, May).
                     <em>Aspects of Linguistic Alignment Reflect Social, Not Communicative, Pressures.</em>
@@ -231,7 +340,7 @@
             </li>
 
             <li>
-                <div class="thumb"><img src="https://raw.githubusercontent.com/hannasophiashine/hannasophiashine.github.io/main/Images/missing.jpg" alt=""></div>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI1MCIgcj0iMTciIGZpbGw9IiNGRTYxMDAiLz48ZWxsaXBzZSBjeD0iMTU4IiBjeT0iNTAiIHJ4PSIzMCIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQjAwMCIgc3Ryb2tlLXdpZHRoPSI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTU4IDUwKSIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgOTYgMTIyKSI+PHJlY3QgeD0iMzQiIHk9IjgyIiB3aWR0aD0iMTI0IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iI2Y0ZjRmOSIvPjxyZWN0IHg9IjM0IiB5PSI4MiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNEQzI2N0YiLz4gPHBhdGggZD0iTTQ0IDExMmgyOE00NCAxMjRoMjhNNDQgMTM2aDIwIiBzdHJva2U9IiM3ODVFRjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEyMCAxMTJoMjhNMTIwIDEyNGgyOE0xMjAgMTM2aDIwIiBzdHJva2U9IiM2NDhGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDx0ZXh0IHg9Ijk2IiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInQ291cmllciBOZXcnLENvdXJpZXIsbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI1NCIgZmlsbD0iI0ZGQjAwMCI+PzwvdGV4dD48L2c+IDxwYXRoIGQ9Ik0zMCA1OGwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDAiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmIj5sb3N0IGluPHRzcGFuIHg9IjEwMCIgZHk9IjI2Ij5zcGFjZTwvdHNwYW4+PC90ZXh0PiA8L3N2Zz4=" alt=""></div>
                 <span class="citation">
                     <p>Harris, A., Kleiner, H., Levari, T., <strong>Shine, H. G.,</strong> &amp; Snedeker, J. (2024, June).
                     <em>Investigating Processing of Emotion Words Using EEG in Children with and without Autism Spectrum Disorder (ASD).</em>
@@ -240,7 +349,7 @@
             </li>
 
             <li>
-                <div class="thumb"><img src="https://raw.githubusercontent.com/hannasophiashine/hannasophiashine.github.io/main/Images/missing.jpg" alt=""></div>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI1MCIgcj0iMTciIGZpbGw9IiNGRTYxMDAiLz48ZWxsaXBzZSBjeD0iMTU4IiBjeT0iNTAiIHJ4PSIzMCIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQjAwMCIgc3Ryb2tlLXdpZHRoPSI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTU4IDUwKSIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgOTYgMTIyKSI+PHJlY3QgeD0iMzQiIHk9IjgyIiB3aWR0aD0iMTI0IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iI2Y0ZjRmOSIvPjxyZWN0IHg9IjM0IiB5PSI4MiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNEQzI2N0YiLz4gPHBhdGggZD0iTTQ0IDExMmgyOE00NCAxMjRoMjhNNDQgMTM2aDIwIiBzdHJva2U9IiM3ODVFRjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEyMCAxMTJoMjhNMTIwIDEyNGgyOE0xMjAgMTM2aDIwIiBzdHJva2U9IiM2NDhGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDx0ZXh0IHg9Ijk2IiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInQ291cmllciBOZXcnLENvdXJpZXIsbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI1NCIgZmlsbD0iI0ZGQjAwMCI+PzwvdGV4dD48L2c+IDxwYXRoIGQ9Ik0zMCA1OGwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDAiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmIj5sb3N0IGluPHRzcGFuIHg9IjEwMCIgZHk9IjI2Ij5zcGFjZTwvdHNwYW4+PC90ZXh0PiA8L3N2Zz4=" alt=""></div>
                 <span class="citation">
                     <p>Grose, G., <strong>Shine, H. G.,</strong> &amp; Ramani, G. B. (2024, March).
                     <em>&ldquo;Being a Mathematician&rdquo; Does Not Affect Children&rsquo;s Persistence on Math Tasks.</em>
@@ -249,7 +358,7 @@
             </li>
 
             <li>
-                <div class="thumb"><img src="https://raw.githubusercontent.com/hannasophiashine/hannasophiashine.github.io/main/Images/missing.jpg" alt=""></div>
+                <div class="thumb"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjYwIiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI2MCI+IDxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjYwIiBmaWxsPSIjMmIxZjVjIi8+IDxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjI0IiBjeT0iMzAiIHI9IjIiLz48Y2lyY2xlIGN4PSIxNzgiIGN5PSIyMiIgcj0iMi41MDAiLz48Y2lyY2xlIGN4PSIxNjgiIGN5PSI5NiIgcj0iMiIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTEyIiByPSIyLjUwMCIvPjxjaXJjbGUgY3g9IjE4MiIgY3k9IjE2OCIgcj0iMiIvPjxjaXJjbGUgY3g9IjEwMCIgY3k9IjE2IiByPSIxLjgwMCIvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTgwIiByPSIyIi8+PC9nPiA8Y2lyY2xlIGN4PSIxNTgiIGN5PSI1MCIgcj0iMTciIGZpbGw9IiNGRTYxMDAiLz48ZWxsaXBzZSBjeD0iMTU4IiBjeT0iNTAiIHJ4PSIzMCIgcnk9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGQjAwMCIgc3Ryb2tlLXdpZHRoPSI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjAgMTU4IDUwKSIvPiA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIgOTYgMTIyKSI+PHJlY3QgeD0iMzQiIHk9IjgyIiB3aWR0aD0iMTI0IiBoZWlnaHQ9Ijg0IiByeD0iNCIgZmlsbD0iI2Y0ZjRmOSIvPjxyZWN0IHg9IjM0IiB5PSI4MiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiNEQzI2N0YiLz4gPHBhdGggZD0iTTQ0IDExMmgyOE00NCAxMjRoMjhNNDQgMTM2aDIwIiBzdHJva2U9IiM3ODVFRjAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTEyMCAxMTJoMjhNMTIwIDEyNGgyOE0xMjAgMTM2aDIwIiBzdHJva2U9IiM2NDhGRkYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+IDx0ZXh0IHg9Ijk2IiB5PSIxNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSInQ291cmllciBOZXcnLENvdXJpZXIsbW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSI1NCIgZmlsbD0iI0ZGQjAwMCI+PzwvdGV4dD48L2c+IDxwYXRoIGQ9Ik0zMCA1OGwzLjUwMCA5IDkgMy41MDAtOSAzLjUwMC0zLjUwMCA5LTMuNTAwLTktOS0zLjUwMCA5LTMuNTAweiIgZmlsbD0iI0ZGQjAwMCIvPiA8dGV4dCB4PSIxMDAiIHk9IjIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IidDb3VyaWVyIE5ldycsQ291cmllcixtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjI1IiBmaWxsPSIjZmZmIj5sb3N0IGluPHRzcGFuIHg9IjEwMCIgZHk9IjI2Ij5zcGFjZTwvdHNwYW4+PC90ZXh0PiA8L3N2Zz4=" alt=""></div>
                 <span class="citation">
                     <p><strong>Shine, H. G.,</strong> Grose, G., &amp; Ramani, G. B. (2023, May).
                     <em>&ldquo;Who Is a Mathematician?&rdquo;: How Language Cues Impact Who Children Describe.</em>
@@ -316,17 +425,6 @@
         </ul>
 
         <hr class="dashed">
-    </div>
-
-    <div class="additional-links">
-        <h2>More From Me:</h2>
-        <p>
-            <a href="https://hannasophiashine.github.io" target="_blank">Home Page</a>
-            <a href="https://hannasophiashine.github.io/H.Shine_CV.pdf" target="_blank">View My CV</a>
-            <a href="posters.html" target="_blank">Poster Presentations</a>
-            <a href="assorted-resources.html" target="_blank">Assorted Resources</a>
-            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Other (non-academic-ish) Stuff</a>
-        </p>
     </div>
 
     <footer>

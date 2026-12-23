@@ -6,6 +6,7 @@
     <meta name="description" content="Hanna-Sophia Shine, PhD student in Cognitive and Psychological Sciences at Brown University">
     <meta name="author" content="Hanna-Sophia Shine">
     <title>Hanna-Sophia Shine | Graduate Student</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💫%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="styles.css">
 
     <style>
@@ -69,13 +70,19 @@
         }
 
         footer {
-            background-color: #FFB000;
-            color: #648FFF;
+            background-color: #648FFF;
+            color: #FFB000;
+            font-weight: bold;
             text-align: center;
             padding: 10px;
             position: relative;
             bottom: 0;
             margin-top: 20px;
+        }
+
+        footer a,
+        footer a:visited {
+            color: #FFB000;
         }
 
         .contact,
@@ -120,23 +127,6 @@
             -webkit-text-fill-color: transparent;
             margin-top: 0px;
             padding-bottom: 5px;
-        }
-
-        .social-links a,
-        .additional-links a {
-            font-size: 1.25rem;
-            color: #648FFF;
-            font-weight: bold;
-            text-decoration: none;
-            padding: 0px;
-            margin-right: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover,
-        .additional-links a:hover {
-            color: #DC267F;
-            text-decoration: underline;
         }
 
         .qa-dropdown {
@@ -204,6 +194,242 @@
             font-style: italic;
             color: #785EF0;
         }
+
+        /* Menu under the name: one palette color per button */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 18px 1px 0;
+        }
+
+        .top-nav a,
+        .top-nav a:visited {
+            --shadow: #FFB000;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .top-nav a:nth-child(1) { background-color: #DC267F; }
+        .top-nav a:nth-child(2) { background-color: #785EF0; }
+        .top-nav a:nth-child(3) { background-color: #FE6100; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #785EF0; }
+        .top-nav a:nth-child(4) { background-color: #FFB000; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(5) { background-color: #648FFF; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(6) { background-color: #DC267F; }
+
+        /* Hover: lift and tilt, alternating sides. Click: press down. */
+        .top-nav a:hover {
+            transform: translate(-2px, -2px) rotate(-3deg);
+            box-shadow: 6px 6px 0 var(--shadow);
+        }
+
+        .top-nav a:nth-child(even):hover {
+            transform: translate(-2px, -2px) rotate(3deg);
+        }
+
+        .top-nav a:active,
+        .top-nav a:nth-child(even):active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .top-nav a:focus-visible {
+            outline: 3px solid #648FFF;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .top-nav a {
+                transition: none;
+            }
+        }
+
+        /* Social links: dotted tickets that fill with color; each symbol has its own move */
+        .social-links p {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 18px 0 30px;
+        }
+
+        .social-links a,
+        .social-links a:visited {
+            --c: #648FFF;
+            font-size: 1.25rem;
+            font-style: italic;
+            font-weight: bold;
+            color: #333;
+            text-decoration: none;
+            margin: 0;
+            padding: 8px 16px;
+            border: 4px dotted var(--c);
+            border-radius: 4px;
+            background: linear-gradient(var(--c), var(--c)) left / 0% 100% no-repeat #fff;
+            background-origin: border-box;
+            overflow: hidden;
+            transition: background-size 0.35s ease, color 0.35s ease;
+        }
+
+        .social-links svg {
+            width: 22px;
+            height: 22px;
+            margin-right: 8px;
+            vertical-align: -4px;
+            color: var(--c);
+            transition: color 0.35s ease;
+        }
+
+        .social-links a:nth-child(2) { --c: #785EF0; }
+        .social-links a:nth-child(3) { --c: #DC267F; }
+        .social-links a:nth-child(4) { --c: #FE6100; }
+        .social-links a:nth-child(5) { --c: #FFB000; }
+
+        .social-links a:hover,
+        .social-links a:focus-visible {
+            color: #fff;
+            text-decoration: none;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55);
+            background-size: 100% 100%;
+        }
+
+        .social-links a:hover svg,
+        .social-links a:focus-visible svg {
+            color: #fff;
+        }
+
+        .social-links a:hover .shoot,
+        .social-links a:focus-visible .shoot { animation: shoot 0.9s ease-in-out; }
+
+        .social-links a:hover .rock,
+        .social-links a:focus-visible .rock { animation: rock 0.8s ease; }
+
+        .social-links a:hover .twinkle,
+        .social-links a:focus-visible .twinkle { animation: twinkle 0.8s ease; }
+
+        .social-links a:hover .tilt,
+        .social-links a:focus-visible .tilt { animation: tilt 0.8s ease; }
+
+        .social-links a:hover .spin,
+        .social-links a:focus-visible .spin { animation: spin 0.9s ease; }
+
+        @keyframes shoot {
+            0% { transform: none; opacity: 1; }
+            50% { transform: translate(150px, -24px); opacity: 1; }
+            51% { transform: translate(150px, -24px); opacity: 0; }
+            52% { transform: translate(-50px, 14px); opacity: 0; }
+            60% { opacity: 1; }
+            100% { transform: none; opacity: 1; }
+        }
+
+        @keyframes rock {
+            30% { transform: rotate(-25deg); }
+            65% { transform: rotate(18deg); }
+        }
+
+        @keyframes twinkle {
+            25%, 75% { opacity: 0.25; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes tilt {
+            40% { transform: rotate(35deg) scale(1.2); }
+            70% { transform: rotate(-12deg); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(180deg); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .social-links a,
+            .social-links svg {
+                transition: none;
+                animation: none !important;
+            }
+        }
+
+        /* News */
+        .news h2 {
+            color: #FE6100;
+            margin-bottom: 0;
+        }
+
+        .news ul {
+            list-style: none;
+            padding: 0;
+            margin: 14px 0;
+        }
+
+        .news li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+            line-height: 1.4;
+        }
+
+        .news .date {
+            --c: #648FFF;
+            flex: 0 0 96px;
+            box-sizing: border-box;
+            padding: 4px;
+            text-align: center;
+            font-size: 1rem;
+            font-style: italic;
+            font-weight: bold;
+            background-color: #fff;
+            border: 3px dotted var(--c);
+            border-radius: 4px;
+        }
+
+        .news li:nth-child(2) .date { --c: #785EF0; }
+        .news li:nth-child(3) .date { --c: #DC267F; }
+        .news li:nth-child(4) .date { --c: #FE6100; }
+
+        /* Phones and narrow windows: photo stacks above the intro */
+        @media (max-width: 700px) {
+            header {
+                padding: 10px 0 25px;
+            }
+
+            .top-nav {
+                gap: 8px;
+            }
+
+            .top-nav a,
+            .top-nav a:visited {
+                font-size: 0.9rem;
+                padding: 8px 9px;
+                box-shadow: 3px 3px 0 var(--shadow);
+            }
+
+            .bio img {
+                float: none !important;
+                display: block;
+                box-sizing: border-box;
+                max-width: 100%;
+                margin: 0 auto 15px !important;
+            }
+        }
+
+        /* Emoji mouse pointer (falls back to the normal one) */
+        html,
+        body {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, auto;
+        }
+
+        a,
+        button,
+        .qa-question {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, pointer;
+        }
     </style>
 
     <script>
@@ -225,6 +451,14 @@
         <h1 style="font-size: 2.5rem; font-style: italic; color: #DC267F; text-align: left; margin: 1px;">
             Hanna-Sophia Shine
         </h1>
+        <nav class="top-nav" aria-label="Main">
+            <a href="H.Shine_CV.pdf" target="_blank">CV</a>
+            <a href="posters.html">Papers &amp; Posters</a>
+            <a href="talks.html">Talks</a>
+            <a href="assorted-resources.html">Resources</a>
+            <a href="#contact">Contact</a>
+            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Non-Academic-ish</a>
+        </nav>
     </header>
 
     <div class="bio" style="overflow: hidden;">
@@ -232,13 +466,12 @@
              alt="Photo of Hanna-Sophia Shine"
              style="float: left; width: 320px; height: auto; border: 7px solid #FFB000; border-radius: 20px; box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); margin-right: 15px; margin-bottom: 15px;">
         <p>
-            Hello! My name is Hanna (I use Hanna-Sophia academically so as not to be confused with 
-            <a href="https://soundcloud.com/hannashinedj" target="_blank">DJ Hanna Shine</a>, she seems cool though!). I am a PhD student in 
+            Hello! I'm Hanna, a PhD student in
             <a href="https://copsy.brown.edu/people/graduate-students" target="_blank">Cognitive and Psychological Sciences</a> at Brown University, where I work in the
             <a href="https://sites.brown.edu/bltlab/" target="_blank">Brown Language and Thought Lab</a> with
             <a href="https://vivo.brown.edu/display/rfeiman" target="_blank" rel="noopener noreferrer">Dr. Roman Feiman</a>. Previously, I was the lab manager for the
             <a href="https://www.harvardlds.org/our-labs/snedeker-lab/" target="_blank">Snedeker Lab</a> (June 2023 - July 2026) and a lab manager for the
-            <a href="https://ai4commsci.github.io/index.html" target="_blank">Ai4CommSci Lab</a> (September 2025 - July 2026). I graduated from the University of Maryland, College Park in May 2023 with a B.S. in Psychology Classical Mythology.
+            <a href="https://ai4commsci.github.io/index.html" target="_blank">Ai4CommSci Lab</a> (September 2025 - July 2026). I graduated from the University of Maryland, College Park in May 2023 with a B.S. in Psychology and a minor in Classical Mythology.
             As an undergrad at UMD, I was a research assistant in the
             <a href="https://sites.google.com/umd.edu/ecilab/home?authuser=0" target="_blank">Early Childhood Interaction Lab</a>,
             the <a href="https://irlumd.weebly.com/" target="_blank">Interpersonal Relationships Lab</a>, and the
@@ -247,6 +480,8 @@
             (<a href="https://osf.io/sp9ag" target="_blank">OSF</a>,
             <a href="https://github.com/hannasophiashine/hannasophiashine.github.io/blob/main/Images/Thesis_URD_23.pptx.pdf" target="_blank">poster 1</a> &amp;
             <a href="https://github.com/hannasophiashine/hannasophiashine.github.io/blob/main/Images/Alignment_HSP_Poster.png" target="_blank">poster 2</a>).
+            (P.S. I go by Hanna-Sophia academically so as not to be confused with
+            <a href="https://soundcloud.com/hannashinedj" target="_blank">DJ Hanna Shine</a>. She seems cool, though!)
         </p>
 
         <p>
@@ -256,27 +491,33 @@
         <hr style="border: none; height: 5px; background-image: repeating-linear-gradient(90deg, #DC267F, #DC267F 5px, transparent 5px, transparent 10px);">
     </div>
 
+    <!-- NEWS: to add an item, copy one <li> line, paste it at the top of the list and change the date and text. Then delete the oldest. -->
+    <div class="news">
+        <h2>News</h2>
+        <ul>
+            <li><span class="date">Jan 2027</span><span>Heading to <a href="https://bcccd.org/final-program.htm" target="_blank">BCCCD</a> in Budapest! Elena is presenting our work on how preschoolers infer temporal order :)</span></li>
+            <li><span class="date">Dec 2026</span><span>Our revised paper on the tone-segment asymmetry is under review at <em>Phonology</em>.</span></li>
+            <li><span class="date">Nov 2026</span><span>I presented a project proposal at <a href="https://snewsling.wordpress.com/" target="_blank">SNEWS</a> on what representations of modals guide deductive inference.</span></li>
+            <li><span class="date">Fall 2026</span><span>I started my PhD in the <a href="https://sites.brown.edu/bltlab/" target="_blank">BLT Lab</a>!</span></li>
+        </ul>
+    </div>
+
+    <hr style="border: none; height: 5px; background-image: repeating-linear-gradient(90deg, #DC267F, #DC267F 5px, transparent 5px, transparent 10px);">
+
     <p>
-        I am broadly interested in language and cognition and, more specifically, I would like to explore how children tackle the learning problem of mapping meaning onto linguistic form. I am interested in exploring this process in the following ways:
+        At present, I'm interested in abstract mental representations. More specifically, I'm curious about how they are formed, how we use them to reason, and which ones exist in the absence of language (vs. which ones depend on it). Representations are essential components of the structure of thought, so understanding where they come from and how they are used tells us something about how thought itself is built. I'm (attempting to!) approach this in three areas:
     </p>
 
     <p>
-        <strong style="color: #DC267F;">(a)</strong> From a <strong>developmental perspective</strong>,
-        what conceptual representations are innate or early emerging, and how do they guide children as they tackle the learning problem of mapping meaning onto linguistic form? How do children leverage conceptual representations and external input to acquire abstract linguistic expressions whose referents are fleeting or vary across learning instances?
+        <strong style="color: #DC267F;">(a)</strong> <strong>Relations between objects:</strong> When we think about an apple IN a basket or a pen IN a cup, we represent a common relation (a IN b) that is independent of the identities of a and b. The ability to extract and represent abstract relations like this has long been argued to be a key feature of language, and of the thoughts language expresses. But recent work (<a href="https://doi.org/10.1162/opmi_a_00146" target="_blank">Hafri et al., 2024</a>) argues that it is also a core property of perception, independent of linguistic cognition. I'm currently investigating whether language plays a role in the visual task used to show this, and how broad the relational categories people extract are.
     </p>
 
     <p>
-        <strong style="color: #DC267F;">(b)</strong> Within the <strong>intersection of semantics and pragmatics</strong>,
-        as children encounter external input embedded in rich pragmatic contexts, how do they integrate conceptual primitives or precursors with these pragmatic cues to map meaning onto form? What can this reveal about the developmental trajectory of children's ability to infer meanings that extend beyond literal content?
+        <strong style="color: #DC267F;">(b)</strong> <strong>Event roles:</strong> Do we need an external language to form concepts like agent (the doer) and patient (the affected entity)? My work with children and homesigners suggests that we don't, and I'm now collaborating on a study asking whether infants have these concepts too.
     </p>
 
     <p>
-        <strong style="color: #DC267F;">(c)</strong> With a focus on <strong>informing theory</strong>,
-        how can developmental data inform and constrain formal semantic and pragmatic theory? How can a deeper understanding of early-emerging or innate conceptual primitives inform formal linguistic theory? Similarly, how can developmental data deepen our understanding of the mechanisms that allow us to derive meanings that extend beyond the literal content of a sentence?
-    </p>
-
-    <p>
-        <strong style="color: #DC267F;">Currently:</strong> I recently joined a project that (hopefully!) addresses a small piece of a really big question: how is thought structured? Specifically, we are investigating whether role-filler independence (the ability to represent a relation separately from the entities that fill it) is a property of perception itself, or whether its use in visual processing tasks is mediated by language.
+        <strong style="color: #DC267F;">(c)</strong> <strong>Possibility:</strong> Can we represent alternative possibilities before we have words like <em>might</em> and <em>must</em>? I'm interested in how much of this capacity is in place at birth, how it develops, and which representations of modals guide our deductive inferences (this one is super early days!).
     </p>
 
     <hr style="border: none; height: 5px; background-image: repeating-linear-gradient(90deg, #DC267F, #DC267F 5px, transparent 5px, transparent 10px);">
@@ -402,7 +643,7 @@
 
     <hr style="border: none; height: 5px; background-image: repeating-linear-gradient(90deg, #DC267F, #DC267F 5px, transparent 5px, transparent 10px);">
 
-    <div class="contact">
+    <div class="contact" id="contact">
         <h2>Contact:</h2>
         <p>Feel free to contact me: <a href="mailto:hanna-sophia_shine@brown.edu">hanna-sophia_shine[at]brown[dot]edu</a></p>
     </div>
@@ -410,22 +651,11 @@
     <div class="social-links">
         <h2>Other Places you can Find me:</h2>
         <p>
-            <a href="https://twitter.com/hannashine14" target="_blank">Twitter</a>
-            <a href="https://bsky.app/profile/hannashine.bsky.social" target="_blank">Bluesky</a>
-            <a href="https://scholar.google.com/citations?user=40alCWMAAAAJ&amp;hl=en" target="_blank">Google Scholar</a>
-            <a href="https://github.com/hannasophiashine" target="_blank">GitHub</a>
-            <a href="https://osf.io/mu6ef/" target="_blank">OSF</a>
-        </p>
-    </div>
-
-    <div class="additional-links">
-        <h2>More From Me:</h2>
-        <p>
-            <a href="https://hannasophiashine.github.io" target="_blank">Home Page</a>
-            <a href="https://hannasophiashine.github.io/H.Shine_CV.pdf" target="_blank">View My CV</a>
-            <a href="posters.html" target="_blank">Poster Presentations</a>
-            <a href="assorted-resources.html" target="_blank">Assorted Resources</a>
-            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Other (non-academic-ish) Stuff</a>
+            <a href="https://twitter.com/hannashine14" target="_blank"><svg class="shoot" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1l1.9 4.6 5 .4-3.8 3.2 1.2 4.8-4.3-2.6-4.3 2.6 1.2-4.8L9.1 6l5-.4z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" d="M9.5 12.5L2 17M12 15.5L5 21M7.5 9L2 11.5"/></svg>Twitter</a>
+            <a href="https://bsky.app/profile/hannashine.bsky.social" target="_blank"><svg class="rock" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 2A10 10 0 1 0 22 15.5 8.5 8.5 0 0 1 14.5 2z"/><path fill="currentColor" d="M19 3l.8 2.2 2.2.8-2.2.8L19 9l-.8-2.2L16 6l2.2-.8z"/></svg>Bluesky</a>
+            <a href="https://scholar.google.com/citations?user=40alCWMAAAAJ&amp;hl=en" target="_blank"><svg class="twinkle" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M3 17l5-9 6 4 7-8M14 12l3 8"/><g fill="currentColor"><circle cx="3" cy="17" r="2.3"/><circle cx="8" cy="8" r="2.3"/><circle cx="14" cy="12" r="2.8"/><circle cx="21" cy="4" r="2.3"/><circle cx="17" cy="20" r="2.3"/></g></svg>Google Scholar</a>
+            <a href="https://github.com/hannasophiashine" target="_blank"><svg class="tilt" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5" fill="currentColor"/><ellipse cx="12" cy="12" rx="11" ry="3.5" fill="none" stroke="currentColor" stroke-width="1.8" transform="rotate(-22 12 12)"/></svg>GitHub</a>
+            <a href="https://osf.io/mu6ef/" target="_blank"><svg class="spin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>OSF</a>
         </p>
     </div>
 

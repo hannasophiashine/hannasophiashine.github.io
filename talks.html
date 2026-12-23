@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Talks by Hanna-Sophia Shine, PhD student in Cognitive and Psychological Sciences at Brown University.">
+    <meta name="author" content="Hanna-Sophia Shine">
+    <title>Hanna-Sophia Shine | Talks</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💫%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 30px;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background-color: transparent;
+            text-align: left;
+            padding: 30px;
+            margin-bottom: 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-style: italic;
+            color: #DC267F;
+            text-align: left;
+            margin: 1px;
+        }
+
+        .bio {
+            display: block;
+            text-align: left;
+            margin-right: 20px;
+            overflow: hidden;
+        }
+
+        a {
+            color: #648FFF;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #FE6100;
+        }
+
+        hr.dashed {
+            border: none;
+            height: 5px;
+            background-image: repeating-linear-gradient(90deg, #DC267F, #DC267F 5px, transparent 5px, transparent 10px);
+        }
+
+        /* Poster list */
+        .poster-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .poster-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .thumb {
+            flex: 0 0 100px;
+            margin-right: 20px;
+            text-align: center;
+        }
+
+        .thumb img {
+            max-width: 100px;
+            max-height: 130px;
+            height: auto;
+            border: 2px solid #FFB000;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Month and place ticket next to each talk */
+        .when {
+            --c: #648FFF;
+            flex: 0 0 104px;
+            box-sizing: border-box;
+            margin-right: 20px;
+            padding: 10px 4px;
+            text-align: center;
+            font-style: italic;
+            background-color: #fff;
+            border: 4px dotted var(--c);
+            border-radius: 4px;
+        }
+
+        .when strong {
+            display: block;
+        }
+
+        .poster-list li:nth-child(5n+2) .when { --c: #785EF0; }
+        .poster-list li:nth-child(5n+3) .when { --c: #DC267F; }
+        .poster-list li:nth-child(5n+4) .when { --c: #FE6100; }
+        .poster-list li:nth-child(5n+5) .when { --c: #FFB000; }
+
+        .citation,
+        .citation:visited {
+            color: #DC267F;
+            font-size: 1.2rem;
+        }
+
+        .citation p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .note {
+            font-size: 1rem;
+            font-style: italic;
+            color: #648FFF;
+        }
+
+        footer {
+            background-color: #648FFF;
+            color: #FFB000;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            bottom: 0;
+            margin-top: 20px;
+        }
+
+        footer a,
+        footer a:visited {
+            color: #FFB000;
+        }
+
+        /* Menu under the name: one palette color per button */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 18px 1px 0;
+        }
+
+        .top-nav a,
+        .top-nav a:visited {
+            --shadow: #FFB000;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .top-nav a:nth-child(1) { background-color: #FE6100; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #785EF0; }
+        .top-nav a:nth-child(2) { background-color: #DC267F; }
+        .top-nav a:nth-child(3) { background-color: #785EF0; }
+        .top-nav a:nth-child(4) { background-color: #FFB000; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(5) { background-color: #648FFF; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(6) { background-color: #DC267F; }
+
+        /* Hover: lift and tilt, alternating sides. Click: press down. */
+        .top-nav a:hover {
+            transform: translate(-2px, -2px) rotate(-3deg);
+            box-shadow: 6px 6px 0 var(--shadow);
+        }
+
+        .top-nav a:nth-child(even):hover {
+            transform: translate(-2px, -2px) rotate(3deg);
+        }
+
+        .top-nav a:active,
+        .top-nav a:nth-child(even):active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .top-nav a:focus-visible {
+            outline: 3px solid #648FFF;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .top-nav a {
+                transition: none;
+            }
+        }
+
+        /* Phones and narrow windows */
+        @media (max-width: 700px) {
+            header {
+                padding: 10px 0 25px;
+            }
+
+            .top-nav {
+                gap: 8px;
+            }
+
+            .top-nav a,
+            .top-nav a:visited {
+                font-size: 0.9rem;
+                padding: 8px 9px;
+                box-shadow: 3px 3px 0 var(--shadow);
+            }
+        }
+
+        /* Emoji mouse pointer (falls back to the normal one) */
+        html,
+        body {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, auto;
+        }
+
+        a,
+        button,
+        .qa-question {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Hanna-Sophia Shine</h1>
+        <nav class="top-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="H.Shine_CV.pdf" target="_blank">CV</a>
+            <a href="posters.html">Papers &amp; Posters</a>
+            <a href="assorted-resources.html">Resources</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Non-Academic-ish</a>
+        </nav>
+    </header>
+
+    <div class="bio">
+        <hr class="dashed">
+
+        <h2 style="color: #FE6100;">Talks</h2>
+        <p class="note">*Denotes presenting author.</p>
+
+        <ul class="poster-list">
+
+            <li>
+                <div class="when"><strong>Jan 2027</strong>Budapest</div>
+                <a class="citation" href="https://bcccd.org/final-program.htm" target="_blank">
+                    <p>*Marx, E., <strong>Shine, H. G.,</strong> Wittenberg, E., &amp; Snedeker, J. (2027, January).
+                    <em>Preschoolers Use Event Dynamicity to Infer Temporal Order in Language.</em>
+                    Talk to be presented at the 17th Budapest CEU Conference on Cognitive Development, Budapest, Hungary.</p>
+                </a>
+            </li>
+
+            <li>
+                <div class="when"><strong>Nov 2026</strong>Storrs</div>
+                <a class="citation" href="https://snewsling.wordpress.com/" target="_blank">
+                    <p><strong>*Shine, H. G.</strong> (2026, November).
+                    <em>What Representations of Modals Guide Deductive Inference?</em>
+                    Talk presented at the Southern New England Workshop in Semantics (SNEWS) &amp; 16th UConn Roundtable, Storrs, CT.</p>
+                </a>
+            </li>
+
+            <li>
+                <div class="when"><strong>Nov 2026</strong>Boston</div>
+                <span class="citation">
+                    <p>*Marx, E., <strong>Shine, H. G.,</strong> Wittenberg, E., &amp; Snedeker, J. (2026, November).
+                    <em>Using Event Dynamics to Infer Temporal Order in Language.</em>
+                    Talk presented at the 51st Boston University Conference on Language Development, Boston, MA.</p>
+                </span>
+            </li>
+
+            <li>
+                <div class="when"><strong>Jun 2026</strong>Philadelphia</div>
+                <a class="citation" href="https://www.elm-conference.net/wp-content/uploads/ELM4/AbstractBooklet.pdf" target="_blank">
+                    <p><strong>*Shine, H. G.,</strong> Canudas-Grabolosa, I., &amp; Snedeker, J. (2026, June).
+                    <em>Adults Readily Use Agent and Patient Categories to Guide Explicit Categorization of Event Participants.</em>
+                    Talk presented at the 4th Biennial Conference on Experiments in Linguistic Meaning, Philadelphia, PA.</p>
+                </a>
+            </li>
+
+            <li>
+                <div class="when"><strong>Sep 2025</strong>Berkeley</div>
+                <span class="citation">
+                    <p>*Cui, J., <strong>Shine, H. G.,</strong> Do, Y., &amp; Snedeker, J. (2025, September).
+                    <em>Investigating the Tone-Segment Asymmetry in Phonological Counting: A Learnability Experiment.</em>
+                    Talk presented at the Annual Meeting on Phonology, Berkeley, CA.</p>
+                </span>
+            </li>
+
+            <li>
+                <div class="when"><strong>Sep 2025</strong>Prague</div>
+                <span class="citation">
+                    <p>*Marx, E., <strong>Shine, H. G.,</strong> Wittenberg, E., &amp; Snedeker, J. (2025, September).
+                    <em>Preschoolers Use Event Dynamics to Infer Temporal Order in Language.</em>
+                    Talk presented at the Architectures and Mechanisms for Language Processing Conference, Prague, Czech Republic.</p>
+                </span>
+            </li>
+
+            <li>
+                <div class="when"><strong>May 2023</strong>D.C.</div>
+                <span class="citation">
+                    <p><strong>*Shine, H. G.,</strong> Giles, C., Cutri, J. N., &amp; Lemay, E. P., Jr. (2023, May).
+                    <em>Interpersonal Implications of Beliefs about the World: Primals and Close Relationships.</em>
+                    In E. P. Lemay (Chair), <em>The Role of Primals in Simulating Interpersonal Futures: Implications for Felt Security in Romantic Relationships</em>. Symposium conducted at the Association for Psychological Science Annual Convention, Washington, D.C.</p>
+                </span>
+            </li>
+
+        </ul>
+
+        <hr class="dashed">
+    </div>
+
+    <footer>
+        2026 Hanna-Sophia Shine | Powered by GitHub
+        <p>
+            <a href="https://davidmathlogic.com/colorblind/#%23648FFF-%23785EF0-%23DC267F-%23FE6100-%23FFB000" target="_blank">
+                Click here to find my color palette!
+            </a>
+        </p>
+    </footer>
+</body>
+
+</html>
