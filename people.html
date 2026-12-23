@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mentors, labmates and friends of Hanna-Sophia Shine, PhD student in Cognitive and Psychological Sciences at Brown University.">
+    <meta name="author" content="Hanna-Sophia Shine">
+    <title>Hanna-Sophia Shine | People</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💫%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            margin: 30px;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+            padding-bottom: 50px;
+        }
+
+        header {
+            background-color: transparent;
+            text-align: left;
+            padding: 30px;
+            margin-bottom: 0;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-style: italic;
+            color: #DC267F;
+            text-align: left;
+            margin: 1px;
+        }
+
+        .bio {
+            display: block;
+            text-align: left;
+            margin-right: 20px;
+            overflow: hidden;
+        }
+
+        a {
+            color: #648FFF;
+            text-decoration: none;
+        }
+
+        a:visited {
+            color: #FE6100;
+        }
+
+        hr.dashed {
+            border: none;
+            height: 5px;
+            background-image: repeating-linear-gradient(90deg, #DC267F, #DC267F 5px, transparent 5px, transparent 10px);
+        }
+
+        /* Poster list */
+        .poster-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .poster-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .thumb {
+            flex: 0 0 100px;
+            margin-right: 20px;
+            text-align: center;
+        }
+
+        .thumb img {
+            max-width: 100px;
+            max-height: 130px;
+            height: auto;
+            border: 2px solid #FFB000;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .citation,
+        .citation:visited {
+            color: #DC267F;
+            font-size: 1.2rem;
+        }
+
+        .citation p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .note {
+            font-size: 1rem;
+            font-style: italic;
+            color: #648FFF;
+        }
+
+        footer {
+            background-color: #648FFF;
+            color: #FFB000;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            bottom: 0;
+            margin-top: 20px;
+        }
+
+        footer a,
+        footer a:visited {
+            color: #FFB000;
+        }
+
+        /* Menu under the name: one palette color per button */
+        .top-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 1px 0;
+        }
+
+        .top-nav a,
+        .top-nav a:visited {
+            --shadow: #FFB000;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 20px;
+            box-shadow: 4px 4px 0 var(--shadow);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .top-nav a:nth-child(1) { background-color: #785EF0; }
+        .top-nav a:nth-child(2) { background-color: #DC267F; }
+        .top-nav a:nth-child(3) { background-color: #785EF0; }
+        .top-nav a:nth-child(4) { background-color: #FE6100; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #785EF0; }
+        .top-nav a:nth-child(5) { background-color: #FFB000; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(6) { background-color: #648FFF; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.55); --shadow: #DC267F; }
+        .top-nav a:nth-child(7) { background-color: #DC267F; }
+
+        /* Hover: lift and tilt, alternating sides. Click: press down. */
+        .top-nav a:hover {
+            transform: translate(-2px, -2px) rotate(-3deg);
+            box-shadow: 6px 6px 0 var(--shadow);
+        }
+
+        .top-nav a:nth-child(even):hover {
+            transform: translate(-2px, -2px) rotate(3deg);
+        }
+
+        .top-nav a:active,
+        .top-nav a:nth-child(even):active {
+            transform: translate(4px, 4px);
+            box-shadow: 0 0 0 var(--shadow);
+        }
+
+        .top-nav a:focus-visible {
+            outline: 3px solid #648FFF;
+            outline-offset: 3px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .top-nav a {
+                transition: none;
+            }
+        }
+
+        /* Phones and narrow windows */
+        @media (max-width: 700px) {
+            header {
+                padding: 10px 0 25px;
+            }
+
+            .top-nav {
+                gap: 8px;
+            }
+
+            .top-nav a,
+            .top-nav a:visited {
+                font-size: 0.9rem;
+                padding: 8px 9px;
+                box-shadow: 3px 3px 0 var(--shadow);
+            }
+        }
+
+        /* Constellation: each person is a star, placed with --x and --y */
+        .sky {
+            position: relative;
+            height: 1600px;
+            margin: 20px 0;
+            overflow: hidden;
+            background-color: #2b1f5c;
+            border: 7px solid #FFB000;
+            border-radius: 20px;
+        }
+
+        .sky > svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sky line {
+            stroke: #648FFF;
+            stroke-width: 2;
+            stroke-opacity: 0.6;
+            vector-effect: non-scaling-stroke;
+            transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+        }
+
+        .sky line.sned { stroke: #DC267F; stroke-opacity: 0.4; }
+        .sky line.ai { stroke: #A594FF; }
+        .sky line.cohort { stroke: #FE6100; stroke-opacity: 0.4; }
+        .sky line.cross { stroke: #fff; stroke-opacity: 0.45; }
+        .sky line.umd { stroke: #FFB000; }
+        .sky line.mom { stroke: #FFB000; stroke-width: 4; stroke-opacity: 0.9; }
+        .sky line.twin { stroke: #FE6100; stroke-width: 4; stroke-opacity: 0.9; }
+        .sky line.near { stroke-opacity: 0.85; }
+
+        /* When a star is picked, its lines light up and the rest fade */
+        .sky.picked line { stroke-opacity: 0.15; }
+        .sky.picked line.lit { stroke: #fff; stroke-width: 3; stroke-opacity: 1; }
+
+        .sky ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .sky li {
+            position: absolute;
+            left: var(--x);
+            top: var(--y);
+            width: 230px;
+            margin: -16px 0 0 -115px;
+            text-align: center;
+        }
+
+        /* Name above the star instead of below */
+        .sky li.up {
+            margin-top: -62px;
+        }
+
+        .sky li.up .star {
+            margin: 6px auto 4px;
+        }
+
+        .sky li:hover,
+        .sky li:focus-within {
+            z-index: 2;
+        }
+
+        .sky a,
+        .sky a:visited,
+        .sky .me {
+            display: block;
+            color: #fff;
+        }
+
+        /* Only the star and name react to the mouse, so the hidden
+           description never covers a neighboring star */
+        .sky li {
+            pointer-events: none;
+        }
+
+        .sky .me,
+        .sky a .star,
+        .sky a .name,
+        .sky a .role {
+            pointer-events: auto;
+        }
+
+        .sky .star {
+            display: block;
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 4px;
+            color: var(--c);
+            transition: transform 0.3s ease;
+        }
+
+        .sky .me .star {
+            width: 46px;
+            height: 46px;
+            margin: 0 auto;
+        }
+
+        .sky li#me {
+            margin-top: -49px;
+        }
+
+        .sky .name,
+        .sky .role {
+            width: fit-content;
+            margin: 0 auto;
+            padding: 0 5px;
+            background-color: #2b1f5c;
+        }
+
+        .sky .name {
+            display: block;
+            font-size: 1.15rem;
+            line-height: 20px;
+            white-space: nowrap;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .sky .role {
+            display: block;
+            font-size: 0.95rem;
+            line-height: 20px;
+            color: #d9d5ee;
+        }
+
+        .sky .about {
+            display: block;
+            max-width: 190px;
+            margin: 6px auto 0;
+            padding: 6px 10px;
+            font-size: 0.95rem;
+            line-height: 1.3;
+            color: #333;
+            background-color: #fff;
+            border: 3px dotted var(--c);
+            border-radius: 4px;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .sky a:hover .about,
+        .sky a:focus-visible .about {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .sky a:hover .star,
+        .sky a:focus-visible .star {
+            transform: rotate(90deg) scale(1.5);
+        }
+
+        .sky a:focus-visible {
+            outline: 3px solid #648FFF;
+            outline-offset: 3px;
+        }
+
+        /* Phones and touch screens: a simple list with everything showing */
+        @media (max-width: 900px), (hover: none) {
+            .sky {
+                height: auto;
+                padding: 20px;
+            }
+
+            .sky > svg {
+                display: none;
+            }
+
+            .sky li,
+            .sky li.up {
+                position: relative;
+                left: auto;
+                top: auto;
+                width: auto;
+                margin: 0 0 26px;
+            }
+
+            .sky li#me {
+                margin-top: 0;
+            }
+
+            .sky a,
+            .sky .me {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .sky li .star,
+            .sky li.up .star {
+                order: -1;
+                flex-shrink: 0;
+                margin: 0 auto 4px;
+            }
+
+            .sky .about {
+                visibility: visible;
+                opacity: 1;
+                pointer-events: auto;
+                max-width: 260px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sky .star,
+            .sky .about {
+                transition: none;
+            }
+        }
+
+        /* Emoji mouse pointer (falls back to the normal one) */
+        html,
+        body {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, auto;
+        }
+
+        a,
+        button,
+        .qa-question {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='25' font-size='24'%3E💫%3C/text%3E%3C/svg%3E") 16 16, pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Hanna-Sophia Shine</h1>
+        <nav class="top-nav" aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="H.Shine_CV.pdf" target="_blank">CV</a>
+            <a href="posters.html">Papers &amp; Posters</a>
+            <a href="talks.html">Talks</a>
+            <a href="assorted-resources.html">Resources</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="https://www.goodreads.com/user/show/164634573-hanna" target="_blank">Non-Academic-ish</a>
+        </nav>
+    </header>
+
+    <div class="bio">
+        <hr class="dashed">
+
+        <h2 style="color: #FE6100;">My Constellation</h2>
+        <p style="font-size: 1.25rem; line-height: 1.6;">Some of the people I've been lucky to learn from and work with. Hover over a star to see who it's connected to, and click it to visit their website!</p>
+
+        <!-- To add someone: copy one <li>, change the link, name, role and description, and move the star with --x and --y. Each <line> joins two people: data-ends lists who. -->
+        <div class="sky">
+            <svg viewBox="0 0 1000 1600" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" fill-opacity="0.6"><circle cx="239" cy="169" r="2"/><circle cx="479" cy="148" r="1"/><circle cx="403" cy="1465" r="1"/><circle cx="225" cy="858" r="1.4"/><circle cx="777" cy="1320" r="1.4"/><circle cx="217" cy="1480" r="1.4"/><circle cx="797" cy="313" r="1.4"/><circle cx="292" cy="1384" r="1.4"/><circle cx="91" cy="968" r="2"/><circle cx="506" cy="288" r="2"/><circle cx="282" cy="1507" r="1.4"/><circle cx="12" cy="469" r="1.4"/><circle cx="845" cy="813" r="2"/><circle cx="424" cy="463" r="2"/><circle cx="165" cy="490" r="1"/><circle cx="85" cy="741" r="1.4"/><circle cx="519" cy="1035" r="1.4"/><circle cx="149" cy="1076" r="1"/><circle cx="414" cy="327" r="2"/><circle cx="279" cy="571" r="1.4"/><circle cx="633" cy="321" r="1.4"/><circle cx="105" cy="103" r="1"/><circle cx="280" cy="931" r="1"/><circle cx="126" cy="1491" r="1.4"/><circle cx="459" cy="73" r="1"/><circle cx="892" cy="1523" r="1.4"/><circle cx="23" cy="465" r="1"/><circle cx="772" cy="658" r="1"/><circle cx="295" cy="309" r="2"/><circle cx="294" cy="403" r="1"/><circle cx="333" cy="20" r="1"/><circle cx="455" cy="586" r="1.4"/><circle cx="992" cy="914" r="2"/><circle cx="977" cy="679" r="1"/><circle cx="117" cy="104" r="1"/><circle cx="595" cy="1548" r="1"/><circle cx="546" cy="931" r="1.4"/><circle cx="993" cy="199" r="1.4"/><circle cx="771" cy="656" r="1"/><circle cx="478" cy="390" r="2"/><circle cx="492" cy="353" r="2"/><circle cx="251" cy="1419" r="1"/><circle cx="499" cy="55" r="1.4"/><circle cx="256" cy="841" r="1"/><circle cx="418" cy="421" r="1.4"/><circle cx="56" cy="1481" r="1"/><circle cx="986" cy="646" r="1"/><circle cx="494" cy="153" r="1"/><circle cx="926" cy="915" r="1"/><circle cx="338" cy="1049" r="1.4"/><circle cx="812" cy="845" r="1.4"/><circle cx="340" cy="629" r="2"/><circle cx="79" cy="1549" r="1"/><circle cx="49" cy="1434" r="1"/><circle cx="764" cy="433" r="1"/><circle cx="866" cy="1099" r="2"/><circle cx="569" cy="1192" r="2"/><circle cx="221" cy="10" r="1"/><circle cx="18" cy="1399" r="1"/><circle cx="397" cy="1229" r="2"/><circle cx="874" cy="880" r="1"/><circle cx="165" cy="972" r="2"/><circle cx="911" cy="704" r="1"/><circle cx="39" cy="950" r="2"/><circle cx="560" cy="414" r="1"/><circle cx="46" cy="132" r="1"/><circle cx="299" cy="557" r="1"/><circle cx="89" cy="869" r="2"/><circle cx="208" cy="1558" r="2"/><circle cx="236" cy="779" r="2"/><circle cx="99" cy="187" r="1.4"/><circle cx="512" cy="695" r="2"/><circle cx="71" cy="1406" r="1"/><circle cx="636" cy="1483" r="2"/><circle cx="423" cy="1274" r="1"/><circle cx="373" cy="264" r="1"/><circle cx="328" cy="1372" r="1.4"/><circle cx="541" cy="1442" r="1"/><circle cx="11" cy="501" r="1"/><circle cx="487" cy="1143" r="2"/><circle cx="526" cy="833" r="2"/><circle cx="844" cy="572" r="1"/><circle cx="981" cy="1001" r="1"/><circle cx="608" cy="503" r="2"/><circle cx="780" cy="909" r="2"/><circle cx="612" cy="708" r="1"/><circle cx="254" cy="954" r="1.4"/><circle cx="137" cy="136" r="1"/><circle cx="674" cy="994" r="1.4"/><circle cx="898" cy="596" r="1.4"/><circle cx="673" cy="1409" r="1"/><circle cx="404" cy="1494" r="1"/><circle cx="331" cy="596" r="1"/><circle cx="303" cy="42" r="1"/><circle cx="524" cy="1205" r="1"/><circle cx="798" cy="1289" r="1"/><circle cx="162" cy="934" r="2"/><circle cx="659" cy="1583" r="1"/><circle cx="758" cy="1545" r="1"/><circle cx="175" cy="767" r="1"/><circle cx="617" cy="1327" r="1.4"/><circle cx="849" cy="1099" r="1"/><circle cx="893" cy="1124" r="1.4"/><circle cx="369" cy="1191" r="2"/><circle cx="895" cy="641" r="2"/><circle cx="965" cy="503" r="2"/><circle cx="412" cy="26" r="1"/><circle cx="893" cy="734" r="1.4"/><circle cx="405" cy="623" r="1"/><circle cx="159" cy="113" r="1.4"/><circle cx="603" cy="501" r="1"/><circle cx="753" cy="774" r="2"/><circle cx="889" cy="1242" r="1"/><circle cx="920" cy="115" r="1"/><circle cx="943" cy="265" r="1.4"/><circle cx="23" cy="395" r="1"/><circle cx="208" cy="1514" r="1"/><circle cx="126" cy="102" r="1.4"/><circle cx="609" cy="1009" r="1"/><circle cx="729" cy="1047" r="1"/><circle cx="875" cy="1149" r="1.4"/><circle cx="692" cy="1156" r="1"/><circle cx="503" cy="250" r="1.4"/><circle cx="484" cy="113" r="1"/><circle cx="167" cy="1420" r="2"/><circle cx="537" cy="487" r="2"/><circle cx="330" cy="620" r="2"/><circle cx="976" cy="448" r="1"/><circle cx="306" cy="1260" r="1"/><circle cx="160" cy="1354" r="1"/><circle cx="235" cy="885" r="2"/><circle cx="907" cy="851" r="2"/><circle cx="991" cy="1128" r="2"/><circle cx="338" cy="279" r="1"/><circle cx="111" cy="990" r="1.4"/><circle cx="307" cy="1033" r="2"/><circle cx="599" cy="64" r="1"/><circle cx="258" cy="1369" r="1.4"/><circle cx="781" cy="764" r="1.4"/><circle cx="804" cy="137" r="1"/><circle cx="889" cy="1409" r="1"/><circle cx="604" cy="843" r="1.4"/><circle cx="924" cy="287" r="1"/><circle cx="498" cy="873" r="1"/><circle cx="44" cy="1080" r="1.4"/><circle cx="779" cy="1449" r="1.4"/><circle cx="121" cy="1561" r="1"/><circle cx="76" cy="365" r="1.4"/><circle cx="621" cy="34" r="1"/><circle cx="15" cy="1114" r="1"/><circle cx="361" cy="1420" r="1.4"/><circle cx="813" cy="479" r="2"/><circle cx="631" cy="645" r="1"/><circle cx="413" cy="1555" r="1.4"/><circle cx="559" cy="455" r="1"/></g><line class="blt" data-ends="me roman" x1="500" y1="563" x2="630" y2="112"/><line class="blt" data-ends="me yanwan" x1="500" y1="563" x2="830" y2="100"/><line class="blt" data-ends="me annika" x1="500" y1="563" x2="880" y2="349"/><line class="blt" data-ends="me laila" x1="500" y1="563" x2="880" y2="649"/><line class="twin" data-ends="me surya" x1="500" y1="563" x2="690" y2="885"/><line class="blt" data-ends="roman yanwan" x1="630" y1="112" x2="830" y2="100"/><line class="blt" data-ends="roman annika" x1="630" y1="112" x2="880" y2="349"/><line class="blt" data-ends="roman laila" x1="630" y1="112" x2="880" y2="649"/><line class="blt" data-ends="roman surya" x1="630" y1="112" x2="690" y2="885"/><line class="blt" data-ends="yanwan annika" x1="830" y1="100" x2="880" y2="349"/><line class="blt" data-ends="yanwan laila" x1="830" y1="100" x2="880" y2="649"/><line class="blt" data-ends="yanwan surya" x1="830" y1="100" x2="690" y2="885"/><line class="blt" data-ends="annika laila" x1="880" y1="349" x2="880" y2="649"/><line class="blt" data-ends="annika surya" x1="880" y1="349" x2="690" y2="885"/><line class="blt" data-ends="laila surya" x1="880" y1="649" x2="690" y2="885"/><line class="sned near" data-ends="me jesse" x1="500" y1="563" x2="290" y2="949"/><line class="sned near" data-ends="me victor" x1="500" y1="563" x2="400" y2="124"/><line class="sned near" data-ends="me lily" x1="500" y1="563" x2="260" y2="87"/><line class="sned near" data-ends="me irene" x1="500" y1="563" x2="135.0" y2="176"/><line class="sned near" data-ends="me briony" x1="500" y1="563" x2="270" y2="300"/><line class="sned near" data-ends="me hsier" x1="500" y1="563" x2="125.0" y2="612"/><line class="sned" data-ends="jesse victor" x1="290" y1="949" x2="400" y2="124"/><line class="sned" data-ends="jesse lily" x1="290" y1="949" x2="260" y2="87"/><line class="sned" data-ends="jesse irene" x1="290" y1="949" x2="135.0" y2="176"/><line class="sned" data-ends="jesse briony" x1="290" y1="949" x2="270" y2="300"/><line class="sned" data-ends="jesse hsier" x1="290" y1="949" x2="125.0" y2="612"/><line class="sned" data-ends="victor lily" x1="400" y1="124" x2="260" y2="87"/><line class="sned" data-ends="victor irene" x1="400" y1="124" x2="135.0" y2="176"/><line class="sned" data-ends="victor briony" x1="400" y1="124" x2="270" y2="300"/><line class="sned" data-ends="victor hsier" x1="400" y1="124" x2="125.0" y2="612"/><line class="sned" data-ends="lily irene" x1="260" y1="87" x2="135.0" y2="176"/><line class="sned" data-ends="lily briony" x1="260" y1="87" x2="270" y2="300"/><line class="sned" data-ends="lily hsier" x1="260" y1="87" x2="125.0" y2="612"/><line class="sned" data-ends="irene briony" x1="135.0" y1="176" x2="270" y2="300"/><line class="sned" data-ends="irene hsier" x1="135.0" y1="176" x2="125.0" y2="612"/><line class="sned" data-ends="briony hsier" x1="270" y1="300" x2="125.0" y2="612"/><line class="sned near" data-ends="me elena" x1="500" y1="563" x2="125.0" y2="387"/><line class="sned" data-ends="jesse elena" x1="290" y1="949" x2="125.0" y2="387"/><line class="sned" data-ends="victor elena" x1="400" y1="124" x2="125.0" y2="387"/><line class="sned" data-ends="lily elena" x1="260" y1="87" x2="125.0" y2="387"/><line class="sned" data-ends="irene elena" x1="135.0" y1="176" x2="125.0" y2="387"/><line class="sned" data-ends="briony elena" x1="270" y1="300" x2="125.0" y2="387"/><line class="sned near" data-ends="me jian" x1="500" y1="563" x2="290" y2="513"/><line class="sned" data-ends="jesse jian" x1="290" y1="949" x2="290" y2="513"/><line class="sned" data-ends="briony jian" x1="270" y1="300" x2="290" y2="513"/><line class="sned near" data-ends="me cathlyn" x1="500" y1="563" x2="130" y2="851"/><line class="sned" data-ends="jesse cathlyn" x1="290" y1="949" x2="130" y2="851"/><line class="sned" data-ends="briony cathlyn" x1="270" y1="300" x2="130" y2="851"/><line class="sned" data-ends="hsier cathlyn" x1="125.0" y1="612" x2="130" y2="851"/><line class="sned" data-ends="victor cathlyn" x1="400" y1="124" x2="130" y2="851"/><line class="sned" data-ends="irene cathlyn" x1="135.0" y1="176" x2="130" y2="851"/><line class="sned near" data-ends="me tanya" x1="500" y1="563" x2="130" y2="1028"/><line class="sned" data-ends="jesse tanya" x1="290" y1="949" x2="130" y2="1028"/><line class="sned" data-ends="briony tanya" x1="270" y1="300" x2="130" y2="1028"/><line class="sned" data-ends="cathlyn tanya" x1="130" y1="851" x2="130" y2="1028"/><line class="sned" data-ends="irene tanya" x1="135.0" y1="176" x2="130" y2="1028"/><line class="sned near" data-ends="me yuhui" x1="500" y1="563" x2="130" y2="1190"/><line class="sned" data-ends="jesse yuhui" x1="290" y1="949" x2="130" y2="1190"/><line class="sned" data-ends="victor yuhui" x1="400" y1="124" x2="130" y2="1190"/><line class="sned" data-ends="lily yuhui" x1="260" y1="87" x2="130" y2="1190"/><line class="sned" data-ends="irene yuhui" x1="135.0" y1="176" x2="130" y2="1190"/><line class="sned" data-ends="briony yuhui" x1="270" y1="300" x2="130" y2="1190"/><line class="sned" data-ends="hsier yuhui" x1="125.0" y1="612" x2="130" y2="1190"/><line class="sned" data-ends="elena yuhui" x1="125.0" y1="387" x2="130" y2="1190"/><line class="sned" data-ends="jian yuhui" x1="290" y1="513" x2="130" y2="1190"/><line class="sned" data-ends="cathlyn yuhui" x1="130" y1="851" x2="130" y2="1190"/><line class="sned" data-ends="tanya yuhui" x1="130" y1="1028" x2="130" y2="1190"/><line class="sned" data-ends="isabel yuhui" x1="290" y1="712" x2="130" y2="1190"/><line class="sned near" data-ends="me isabel" x1="500" y1="563" x2="290" y2="712"/><line class="sned" data-ends="jesse isabel" x1="290" y1="949" x2="290" y2="712"/><line class="sned" data-ends="briony isabel" x1="270" y1="300" x2="290" y2="712"/><line class="ai" data-ends="me josh" x1="500" y1="563" x2="430" y2="1118"/><line class="ai" data-ends="me amanda" x1="500" y1="563" x2="290" y2="1200"/><line class="ai" data-ends="me samantha" x1="500" y1="563" x2="125.0" y2="1330"/><line class="ai" data-ends="me adanna" x1="500" y1="563" x2="150" y2="1495"/><line class="ai" data-ends="josh amanda" x1="430" y1="1118" x2="290" y2="1200"/><line class="ai" data-ends="josh samantha" x1="430" y1="1118" x2="125.0" y2="1330"/><line class="ai" data-ends="josh adanna" x1="430" y1="1118" x2="150" y2="1495"/><line class="ai" data-ends="amanda samantha" x1="290" y1="1200" x2="125.0" y2="1330"/><line class="ai" data-ends="amanda adanna" x1="290" y1="1200" x2="150" y2="1495"/><line class="ai" data-ends="samantha adanna" x1="125.0" y1="1330" x2="150" y2="1495"/><line class="ai" data-ends="josh jesse" x1="430" y1="1118" x2="290" y2="949"/><line class="umd" data-ends="me bob" x1="500" y1="563" x2="560" y2="1315"/><line class="umd" data-ends="me geetha" x1="500" y1="563" x2="490" y2="1215"/><line class="umd" data-ends="me ed" x1="500" y1="563" x2="520" y2="1475"/><line class="umd" data-ends="me lillian" x1="500" y1="563" x2="320" y2="1420"/><line class="umd" data-ends="bob ed" x1="560" y1="1315" x2="520" y2="1475"/><line class="mom" data-ends="me mom" x1="500" y1="563" x2="500" y2="251"/><line class="cross" data-ends="victor roman" x1="400" y1="124" x2="630" y2="112"/><line class="cohort near" data-ends="me vivian" x1="500" y1="563" x2="880" y2="950"/><line class="cohort near" data-ends="me nick" x1="500" y1="563" x2="730" y2="1060"/><line class="cohort near" data-ends="me akash" x1="500" y1="563" x2="875.0" y2="1120"/><line class="cohort near" data-ends="me allison" x1="500" y1="563" x2="700" y2="1220"/><line class="cohort near" data-ends="me tori" x1="500" y1="563" x2="880" y2="1290"/><line class="cohort near" data-ends="me daniel" x1="500" y1="563" x2="690" y2="1380"/><line class="cohort near" data-ends="me pei" x1="500" y1="563" x2="880" y2="1478"/><line class="cohort" data-ends="surya vivian" x1="690" y1="885" x2="880" y2="950"/><line class="cohort" data-ends="surya nick" x1="690" y1="885" x2="730" y2="1060"/><line class="cohort" data-ends="surya akash" x1="690" y1="885" x2="875.0" y2="1120"/><line class="cohort" data-ends="surya allison" x1="690" y1="885" x2="700" y2="1220"/><line class="cohort" data-ends="surya tori" x1="690" y1="885" x2="880" y2="1290"/><line class="cohort" data-ends="surya daniel" x1="690" y1="885" x2="690" y2="1380"/><line class="cohort" data-ends="surya pei" x1="690" y1="885" x2="880" y2="1478"/><line class="cohort" data-ends="vivian akash" x1="880" y1="950" x2="875.0" y2="1120"/><line class="cohort" data-ends="vivian allison" x1="880" y1="950" x2="700" y2="1220"/><line class="cohort" data-ends="vivian tori" x1="880" y1="950" x2="880" y2="1290"/><line class="cohort" data-ends="vivian daniel" x1="880" y1="950" x2="690" y2="1380"/><line class="cohort" data-ends="vivian pei" x1="880" y1="950" x2="880" y2="1478"/><line class="cohort" data-ends="akash allison" x1="875.0" y1="1120" x2="700" y2="1220"/><line class="cohort" data-ends="akash tori" x1="875.0" y1="1120" x2="880" y2="1290"/><line class="cohort" data-ends="akash daniel" x1="875.0" y1="1120" x2="690" y2="1380"/><line class="cohort" data-ends="akash pei" x1="875.0" y1="1120" x2="880" y2="1478"/><line class="cohort" data-ends="allison tori" x1="700" y1="1220" x2="880" y2="1290"/><line class="cohort" data-ends="allison daniel" x1="700" y1="1220" x2="690" y2="1380"/><line class="cohort" data-ends="allison pei" x1="700" y1="1220" x2="880" y2="1478"/><line class="cohort" data-ends="tori daniel" x1="880" y1="1290" x2="690" y2="1380"/><line class="cohort" data-ends="tori pei" x1="880" y1="1290" x2="880" y2="1478"/><line class="cohort" data-ends="daniel pei" x1="690" y1="1380" x2="880" y2="1478"/></svg>
+            <ul>
+            <li id="me" class="up" style="--x: 50%; --y: 35.16%; --c: #FFB000;">
+                <span class="me" tabindex="0">
+                    <span class="name">me!</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                </span>
+            </li>
+            <li id="mom" style="--x: 50%; --y: 15.66%; --c: #FFB000;">
+                <a href="https://sites.google.com/view/aneta-georgievska-shine/home" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Aneta Georgievska-Shine</span>
+                    <span class="role">My mom!</span>
+                    <span class="about">Art historian, focusing on Northern Renaissance and Baroque art</span>
+                </a>
+            </li>
+            <li id="bob" class="up" style="--x: 56%; --y: 82.19%; --c: #FFB000;">
+                <a href="https://lmcl-umd.github.io/authors/bob/" target="_blank">
+                    <span class="name">Bob Slevc</span>
+                    <span class="role">Undergrad advisor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Language production and music cognition</span>
+                </a>
+            </li>
+            <li id="jesse" style="--x: 29%; --y: 59.34%; --c: #DC267F;">
+                <a href="https://sites.harvard.edu/harvardlds/our-labs/snedeker-lab/jesse-snedeker/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Jesse Snedeker</span>
+                    <span class="role">Mentor</span>
+                    <span class="about">Real-time language processing and conceptual development</span>
+                </a>
+            </li>
+            <li id="amanda" class="up" style="--x: 29%; --y: 75.0%; --c: #A594FF;">
+                <a href="https://www.amandaroseyuile.com/" target="_blank">
+                    <span class="name">Amanda Rose Yuile</span>
+                    <span class="role">Former labmate &amp; mentor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Real-time language comprehension and early word learning</span>
+                </a>
+            </li>
+            <li id="josh" class="up" style="--x: 43%; --y: 69.88%; --c: #A594FF;">
+                <a href="https://ai4commsci.github.io/JKHartshorne.About.html" target="_blank">
+                    <span class="name">Joshua Hartshorne</span>
+                    <span class="role">Mentor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Language acquisition, critical periods and citizen science</span>
+                </a>
+            </li>
+            <li id="roman" class="up" style="--x: 63%; --y: 7.03%; --c: #648FFF;">
+                <a href="https://copsy.brown.edu/people/roman-feiman" target="_blank">
+                    <span class="name">Roman Feiman</span>
+                    <span class="role">PhD advisor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Conceptual development and higher-level cognition</span>
+                </a>
+            </li>
+            <li id="yanwan" class="up" style="--x: 83%; --y: 6.28%; --c: #648FFF;">
+                <a href="https://yanwanz.github.io/" target="_blank">
+                    <span class="name">Yanwan Zhu</span>
+                    <span class="role">Labmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">How children acquire language and the concept of possibility</span>
+                </a>
+            </li>
+            <li id="annika" style="--x: 88%; --y: 21.84%; --c: #648FFF;">
+                <a href="https://annika-mcdermott-hinman.com/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Annika McDermott-Hinman</span>
+                    <span class="role">Labmate</span>
+                    <span class="about">How children learn negation and abstract logical concepts</span>
+                </a>
+            </li>
+            <li id="laila" style="--x: 88%; --y: 40.59%; --c: #648FFF;">
+                <a href="https://lailacj.github.io/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Laila Johnston</span>
+                    <span class="role">Labmate</span>
+                    <span class="about">How minds (and language models) work out what is relevant</span>
+                </a>
+            </li>
+            <li id="surya" style="--x: 69%; --y: 55.31%; --c: #FE6100;">
+                <a href="https://suryachi.github.io/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Surya Chinnappa</span>
+                    <span class="role">The Apollo to my Artemis</span>
+                    <span class="about">How minds and machines represent linguistic meaning</span>
+                </a>
+            </li>
+            <li id="victor" class="up" style="--x: 40%; --y: 7.78%; --c: #DC267F;">
+                <a href="https://victorgom.es/" target="_blank">
+                    <span class="name">Victor Gomes</span>
+                    <span class="role">Former labmate &amp; mentor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">How children learn logical words like negation</span>
+                </a>
+            </li>
+            <li id="lily" class="up" style="--x: 26%; --y: 5.44%; --c: #DC267F;">
+                <a href="https://lilyzihuizhu.github.io/" target="_blank">
+                    <span class="name">Lily Zihui Zhu</span>
+                    <span class="role">Former labmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Early compositional thought and how it relates to language</span>
+                </a>
+            </li>
+            <li id="briony" style="--x: 27%; --y: 18.75%; --c: #DC267F;">
+                <a href="https://briwaite.github.io/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Briony Waite</span>
+                    <span class="role">Former labmate &amp; mentor</span>
+                    <span class="about">How children understand language in real time, using EEG</span>
+                </a>
+            </li>
+            <li id="hsier" style="--x: 12.5%; --y: 38.25%; --c: #DC267F;">
+                <a href="https://hsierliu.github.io/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Hsi-Er Liu</span>
+                    <span class="role">Mentee</span>
+                    <span class="about">Child language, cognitive development and computational modeling</span>
+                </a>
+            </li>
+            <li id="vivian" class="up" style="--x: 88%; --y: 59.38%; --c: #FE6100;">
+                <a href="https://vivianbg.github.io/" target="_blank">
+                    <span class="name">Vivian Garcia</span>
+                    <span class="role">Cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">How children combine their senses and reason about the world</span>
+                </a>
+            </li>
+            <li id="irene" class="up" style="--x: 13.5%; --y: 10.97%; --c: #DC267F;">
+                <a href="https://doi.org/10.1016/j.cognition.2026.106474" target="_blank">
+                    <span class="name">Irene Canudas-Grabolosa</span>
+                    <span class="role">Former labmate &amp; mentor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">How language and thought relate, and where event concepts come from</span>
+                </a>
+            </li>
+            <li id="elena" style="--x: 12.5%; --y: 24.19%; --c: #DC267F;">
+                <a href="https://elena-marx.github.io/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Elena Marx</span>
+                    <span class="role">Former labmate</span>
+                    <span class="about">How language shapes the way we represent events and time</span>
+                </a>
+            </li>
+            <li id="jian" style="--x: 29%; --y: 32.06%; --c: #DC267F;">
+                <a href="https://cuicuiyou.github.io/" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Jian Cui</span>
+                    <span class="role">Former labmate</span>
+                    <span class="about">Phonology, tone and first language acquisition</span>
+                </a>
+            </li>
+            <li id="isabel" style="--x: 29%; --y: 44.53%; --c: #DC267F;">
+                <a href="https://elc-lab-ucsd.com/people" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Isabel Sichlau</span>
+                    <span class="role">Mentee</span>
+                    <span class="about">How children ask questions to learn about the world</span>
+                </a>
+            </li>
+            <li id="cathlyn" style="--x: 13%; --y: 53.16%; --c: #DC267F;">
+                <a href="https://github.com/hannasophiashine/hannasophiashine.github.io/blob/main/Images/INSAR_2026.pdf" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Cathlyn Boyle</span>
+                    <span class="role">Mentee</span>
+                    <span class="about">Autism, language ability and how children use context</span>
+                </a>
+            </li>
+            <li id="tanya" style="--x: 13%; --y: 64.22%; --c: #DC267F;">
+                <a href="https://psychology.fas.harvard.edu/people/tanya-levari-0" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Tanya Levari</span>
+                    <span class="role">Former labmate</span>
+                    <span class="about">Real-time language processing across development</span>
+                </a>
+            </li>
+            <li id="geetha" class="up" style="--x: 49%; --y: 75.94%; --c: #FFB000;">
+                <a href="https://education.umd.edu/directory/geetha-ramani" target="_blank">
+                    <span class="name">Geetha Ramani</span>
+                    <span class="role">Undergrad mentor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Social influences on early math and problem solving</span>
+                </a>
+            </li>
+            <li id="ed" class="up" style="--x: 52%; --y: 92.19%; --c: #FFB000;">
+                <a href="https://psyc.umd.edu/facultyprofile/lemay/edward" target="_blank">
+                    <span class="name">Ed Lemay</span>
+                    <span class="role">Undergrad mentor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">How people think, feel and behave in close relationships</span>
+                </a>
+            </li>
+            <li id="lillian" class="up" style="--x: 32%; --y: 88.75%; --c: #FFB000;">
+                <a href="https://classics.umd.edu/directory/lillian-doherty" target="_blank">
+                    <span class="name">Lillian Doherty</span>
+                    <span class="role">Undergrad professor</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Classical mythology, Greek epic and women in antiquity</span>
+                </a>
+            </li>
+            <li id="samantha" style="--x: 12.5%; --y: 83.12%; --c: #A594FF;">
+                <a href="https://www.mghihp.edu/ihp-directory/samantha-gutierrez" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Samantha Gutierrez</span>
+                    <span class="role">Former labmate</span>
+                    <span class="about">Autism across development, English neopronouns</span>
+                </a>
+            </li>
+            <li id="adanna" class="up" style="--x: 15%; --y: 93.44%; --c: #A594FF;">
+                <a href="https://www.mghihp.edu/ihp-directory/adanna-thomas" target="_blank">
+                    <span class="name">Adanna Thomas</span>
+                    <span class="role">Former labmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Speech neuroscience, phonetics and language development</span>
+                </a>
+            </li>
+            <li id="yuhui" style="--x: 13%; --y: 74.38%; --c: #DC267F;">
+                <a href="https://psychology.fas.harvard.edu/people/yuhui-huang" target="_blank">
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="name">Yuhui Huang</span>
+                    <span class="role">Former labmate</span>
+                    <span class="about">How bilingual children and adults understand language in real time</span>
+                </a>
+            </li>
+            <li id="akash" class="up" style="--x: 87.5%; --y: 70.0%; --c: #FE6100;">
+                <a href="https://www.akashnagaraj.me/" target="_blank">
+                    <span class="name">Akash Nagaraj</span>
+                    <span class="role">Cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">AI vision models grounded in how humans see and think</span>
+                </a>
+            </li>
+            <li id="allison" class="up" style="--x: 70%; --y: 76.25%; --c: #FE6100;">
+                <a href="https://copsy.brown.edu/people/allison-argueta" target="_blank">
+                    <span class="name">Allison Argueta</span>
+                    <span class="role">Cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">PhD student in Cognitive and Psychological Sciences at Brown</span>
+                </a>
+            </li>
+            <li id="tori" class="up" style="--x: 88%; --y: 80.62%; --c: #FE6100;">
+                <a href="https://copsy.brown.edu/people/tori-levier" target="_blank">
+                    <span class="name">Tori LeVier</span>
+                    <span class="role">Cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">PhD student in Cognitive and Psychological Sciences at Brown</span>
+                </a>
+            </li>
+            <li id="daniel" class="up" style="--x: 69%; --y: 86.25%; --c: #FE6100;">
+                <a href="https://copsy.brown.edu/people/daniel-befrits-terpstra" target="_blank">
+                    <span class="name">Daniel Befrits-Terpstra</span>
+                    <span class="role">Cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">PhD student in Cognitive and Psychological Sciences at Brown</span>
+                </a>
+            </li>
+            <li id="pei" class="up" style="--x: 88%; --y: 92.38%; --c: #FE6100;">
+                <a href="https://copsy.brown.edu/people/pangzhongyuan-pei" target="_blank">
+                    <span class="name">Peipang Pei</span>
+                    <span class="role">Cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">PhD student in Cognitive and Psychological Sciences at Brown</span>
+                </a>
+            </li>
+            <li id="nick" class="up" style="--x: 73%; --y: 66.25%; --c: #FE6100;">
+                <a href="https://huxiaoyang.com/" target="_blank">
+                    <span class="name">Xiaoyang Nick Hu</span>
+                    <span class="role">Honorary cohortmate</span>
+                    <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+                    <span class="about">Cognition in natural and artificial systems</span>
+                </a>
+            </li>
+            </ul>
+        </div>
+
+        <script>
+            // Light up a star's connections when it is hovered or tabbed to
+            (function () {
+                const sky = document.querySelector(".sky");
+                sky.querySelectorAll("li").forEach(li => {
+                    const show = on => {
+                        sky.classList.toggle("picked", on);
+                        sky.querySelectorAll("line").forEach(l =>
+                            l.classList.toggle("lit", on && l.dataset.ends.split(" ").includes(li.id)));
+                    };
+                    li.addEventListener("mouseenter", () => show(true));
+                    li.addEventListener("mouseleave", () => show(false));
+                    li.addEventListener("focusin", () => show(true));
+                    li.addEventListener("focusout", () => show(false));
+                });
+            })();
+        </script>
+
+        <hr class="dashed">
+    </div>
+
+    <footer>
+        2026 Hanna-Sophia Shine | Powered by GitHub
+        <p>
+            <a href="https://davidmathlogic.com/colorblind/#%23648FFF-%23785EF0-%23DC267F-%23FE6100-%23FFB000" target="_blank">
+                Click here to find my color palette!
+            </a>
+        </p>
+    </footer>
+</body>
+
+</html>
